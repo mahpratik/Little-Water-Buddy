@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Little Water Buddy</title>
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="reminder.css" />
+    <link rel="stylesheet" href="themes.css" />
+  </head>
+  <body class="reminder">
+    <main class="reminder-app">
+      <div class="top">
+        <div class="brand">
+          <h1>Water Buddy</h1>
+          <p>Your little hydration friend</p>
+        </div>
+
+        <button id="closeBtn" class="close-btn" title="Close" aria-label="Close">×</button>
+      </div>
+
+      <section class="buddy">
+        <!-- Mascot inside soft water ripples -->
+        <div class="ripple-area">
+          <span class="ripple"></span>
+          <span class="ripple delay"></span>
+          <div class="mascot-circle">
+            <img class="mascot" src="buddy.svg" alt="Water Buddy mascot" />
+          </div>
+        </div>
+
+        <h2 id="reminderTitle">Time for a water break!</h2>
+
+        <p id="reminderText">Hey friend! Take a little break and enjoy a refreshing sip. 🥰</p>
+
+        <div class="little-message"><span id="reminderTag">Stay hydrated, stay happy!</span> <span data-emoji="heart">💚</span></div>
+      </section>
+
+      <div class="actions">
+        <button id="snoozeBtn" class="snooze">Remind me later <span data-emoji="clock">⏰</span></button>
+
+        <button id="gotItBtn" class="got-it">Got it! <span data-emoji="heart">💚</span></button>
+      </div>
+    </main>
+
+    <script src="themes.js"></script>
+    <script src="reminder.js"></script>
+  </body>
+</html>

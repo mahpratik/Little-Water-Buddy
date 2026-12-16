@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Little Water Buddy</title>
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="themes.css" />
+  </head>
+  <body>
+    <main class="app">
+      <!-- ===== Home screen ===== -->
+      <section id="homeScreen" class="screen">
+        <!-- Mint top area -->
+        <div class="top">
+          <header class="header">
+            <div class="brand">
+              <h1>Water Buddy</h1>
+              <p>Your little hydration friend</p>
+            </div>
+            <button id="settingsBtn" class="icon-btn" title="Settings" aria-label="Settings">⚙️</button>
+          </header>
+
+          <div class="hero">
+            <img class="mascot" src="buddy.svg" alt="Water Buddy mascot" />
+
+            <div class="hero-text">
+              <h2 id="greeting">Hey, take a sip!</h2>
+              <p class="buddy-message">A little water goes a long way.</p>
+
+              <div class="status-pill" id="status">
+                <span class="status-dot"></span>
+                Reminders are ON
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Three info tiles -->
+        <div class="tiles">
+          <div class="tile">
+            <span class="tile-icon" data-emoji="clock">⏰</span>
+            <span class="tile-label">Every</span>
+            <strong id="homeInterval">30 min</strong>
+          </div>
+          <div class="tile">
+            <span class="tile-icon" data-emoji="sun">🌞</span>
+            <span class="tile-label">Active</span>
+            <strong id="homeHours">8 AM – 10 PM</strong>
+          </div>
+          <div class="tile">
+            <span class="tile-icon" data-emoji="bell">🔔</span>
+            <span class="tile-label">Sound</span>
+            <strong id="homeSound">Cute chime</strong>
+          </div>
+        </div>
+
+        <div class="content">
+          <!-- Filled in by popup.js, e.g. "Next reminder at 10:45 AM" -->
+          <p id="nextReminder" class="tip">💧 Checking your next reminder…</p>
+
+          <button id="toggleBtn" class="primary-btn">Pause reminders</button>
+
+          <p class="footer-text">Made with <span data-emoji="heart">💚</span> for you</p>
+        </div>
+      </section>
+
+      <!-- ===== Settings screen ===== -->
+      <section id="settingsScreen" class="screen" hidden>
+        <div class="top top-small">
+          <div class="settings-heading">
+            <button id="backBtn" class="icon-btn" title="Back" aria-label="Back">←</button>
+            <div>
+              <h2>Settings</h2>
+              <p>Make your buddy yours!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="content">
+          <div class="setting-card">
+            <h3><span data-emoji="clock">⏰</span> Reminder interval</h3>
+            <p>How often should I remind you?</p>
+
+            <select id="interval">
+              <option value="15">Every 15 minutes</option>
+              <option value="30">Every 30 minutes</option>
+              <option value="45">Every 45 minutes</option>
+              <option value="60">Every 60 minutes</option>
+              <option value="90">Every 90 minutes</option>
+              <option value="120">Every 120 minutes</option>
+              <option value="custom">Custom interval</option>
+            </select>
+
+            <input
+              id="customInterval"
+              type="number"
+              min="1"
+              max="1440"
+              placeholder="Enter minutes (1–1440)"
+              hidden
+            />
+          </div>
+
+          <div class="setting-card">
+            <h3><span data-emoji="sun">🌞</span> Active hours</h3>
+            <p>Only remind me during these hours.</p>
+
+            <div class="time-row">
+              <label>
+                Start
+                <input id="startTime" type="time" value="08:00" />
+              </label>
+              <label>
+                End
+                <input id="endTime" type="time" value="22:00" />
+              </label>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <h3><span data-emoji="bell">🔔</span> Notification sound</h3>
+            <p>Choose a sound you like.</p>
+
+            <div class="sound-row">
+              <select id="sound">
+                <option value="chime">✨ Cute chime</option>
+                <option value="bell">🔔 Gentle bell</option>
+                <option value="bubble">🫧 Water bubble</option>
+                <option value="kalimba">🎵 Kalimba</option>
+                <option value="marimba">🪵 Marimba</option>
+                <option value="musicbox">🎶 Music box</option>
+                <option value="crystal">💎 Crystal chime</option>
+                <option value="none">🔇 Silent</option>
+              </select>
+              <button id="previewSound" class="preview-btn" title="Play sound" aria-label="Play sound">▶</button>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <h3>🎨 Appearance</h3>
+            <p>Tap a theme to try it, then press Save to keep it.</p>
+
+            <!-- The theme buttons are created by popup.js from the list in themes.js -->
+            <div id="themeOptions" class="theme-options"></div>
+          </div>
+
+          <div class="setting-card">
+            <h3>🧪 Try it out</h3>
+            <p>See the reminder window and hear the sound you picked above, right now.</p>
+
+            <button id="testBtn" class="secondary-btn"><span data-emoji="bell">🔔</span> Test reminder</button>
+          </div>
+
+          <button id="saveBtn" class="primary-btn">Save my settings <span data-emoji="heart">💚</span></button>
+
+          <p id="saveMessage" class="save-message"></p>
+        </div>
+      </section>
+    </main>
+
+    <script src="sounds.js"></script>
+    <script src="themes.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

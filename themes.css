@@ -1,0 +1,583 @@
+/* =========================================================
+   Little Water Buddy – extra themes
+   =========================================================
+   Loaded AFTER style.css (popup) and reminder.css (reminder window).
+   Each theme is a class on <body>, e.g. <body class="theme-clay">.
+   The reminder window's body also has the class "reminder".
+
+   Mint Light and Mint Dark need nothing here: they are the
+   original colours in style.css and reminder.css.
+
+   How each theme works:
+   1. Change the colour variables (--bg, --card, --accent, ...)
+   2. Change the font
+   3. Add a few special touches (shadows, borders, backgrounds)
+   ========================================================= */
+
+/* =========================================================
+   CLAY 3D – puffy lilac shapes
+   ========================================================= */
+body.theme-clay {
+  --bg: #efeaff;
+  --top: #dcd3ff;
+  --card: #f8f6ff;
+  --text: #3b3170;
+  --muted: #8a80c4;
+  --accent: #7b68ff;
+  --accent-dark: #5f4ee6;
+  --soft: #ebe6ff;
+  --border: #e0d9ff;
+  --dashed: #c9bfff;
+  --shadow: 7px 8px 16px #cfc7f3, -5px -5px 12px #ffffff;
+  --success: #2fae6f;
+  font-family: "Fredoka", "Segoe UI", sans-serif;
+}
+
+body.theme-clay.reminder {
+  --bg: #e6dfff;
+  --ring: rgba(123, 104, 255, 0.35);
+}
+
+body.theme-clay .tile,
+body.theme-clay .setting-card,
+body.theme-clay .icon-btn,
+body.theme-clay .close-btn,
+body.theme-clay .snooze,
+body.theme-clay .little-message,
+body.theme-clay .mascot-circle {
+  border: none;
+  box-shadow:
+    7px 8px 16px #cfc7f3,
+    -5px -5px 12px #ffffff,
+    inset -3px -4px 8px #e2dbff;
+}
+
+body.theme-clay .tile {
+  border-radius: 22px;
+}
+
+body.theme-clay .tip {
+  border: none;
+  background: #f8f6ff;
+  box-shadow: inset 3px 3px 8px #d9d1fb, inset -3px -3px 8px #ffffff;
+}
+
+body.theme-clay .primary-btn,
+body.theme-clay .got-it {
+  border-radius: 20px;
+  background: linear-gradient(180deg, #8f7bff, #6a5cff);
+  box-shadow:
+    0 8px 16px rgba(106, 92, 255, 0.35),
+    inset 0 -5px 0 #5446e0,
+    inset 0 3px 4px rgba(255, 255, 255, 0.35);
+}
+
+body.theme-clay .status-pill:not(.paused) {
+  background: #d9fbe9;
+  color: #25845a;
+  box-shadow: inset -2px -3px 5px #b6ecd2;
+}
+
+body.theme-clay .status-pill:not(.paused) .status-dot {
+  background: #2fc47e;
+}
+
+/* =========================================================
+   AURORA GLASS – frosted glass under a calm northern-lights sky
+   ========================================================= */
+body.theme-aurora {
+  --bg: #0b1026;
+  --top: rgba(255, 255, 255, 0.06);
+  --card: rgba(255, 255, 255, 0.08);
+  --text: #eef6ff;
+  --muted: #9fb3cc;
+  --accent: #3ee6a8;
+  --accent-dark: #2cc996;
+  --soft: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.14);
+  --dashed: rgba(255, 255, 255, 0.2);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --error: #ffb3c4;
+  --success: #3ee6a8;
+  --ring: rgba(62, 230, 168, 0.35);
+  font-family: "Outfit", "Segoe UI", sans-serif;
+  /* Dark night sky with a soft green and blue glow at the top */
+  background:
+    radial-gradient(120% 60% at 20% 0%, rgba(62, 230, 168, 0.22), transparent 60%),
+    radial-gradient(90% 50% at 90% 10%, rgba(56, 189, 248, 0.18), transparent 60%),
+    linear-gradient(180deg, #0e1631 0%, #0b1026 100%);
+}
+
+body.theme-aurora .tile,
+body.theme-aurora .setting-card,
+body.theme-aurora .icon-btn,
+body.theme-aurora .close-btn,
+body.theme-aurora .snooze,
+body.theme-aurora .tip,
+body.theme-aurora .mascot-circle,
+body.theme-aurora .little-message {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  color: #eef6ff;
+}
+
+body.theme-aurora:not(.reminder) .top {
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.theme-aurora .mascot {
+  filter: drop-shadow(0 0 14px rgba(62, 230, 168, 0.45));
+}
+
+body.theme-aurora .primary-btn,
+body.theme-aurora .got-it {
+  background: linear-gradient(90deg, #3ee6a8, #38bdf8);
+  color: #0b1026;
+  box-shadow: 0 6px 18px rgba(62, 230, 168, 0.25);
+}
+
+body.theme-aurora .status-pill:not(.paused) {
+  background: rgba(62, 230, 168, 0.15);
+  color: #3ee6a8;
+}
+
+body.theme-aurora .status-pill:not(.paused) .status-dot {
+  background: #3ee6a8;
+  box-shadow: 0 0 8px #3ee6a8;
+}
+
+body.theme-aurora select option {
+  background: #141c3a;
+  color: #eef6ff;
+}
+
+body.theme-aurora input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+body.theme-aurora .preview-btn {
+  color: #3ee6a8;
+}
+
+body.theme-aurora .little-message {
+  color: #3ee6a8;
+}
+
+/* =========================================================
+   DOODLE NOTEBOOK – hand-drawn lines on lined paper
+   ========================================================= */
+body.theme-doodle {
+  --bg: #fffdf6;
+  --top: #eaf6ff;
+  --card: #ffffff;
+  --text: #2b3a67;
+  --muted: #6a7bb0;
+  --accent: #7cc6ff;
+  --accent-dark: #5ab3f2;
+  --soft: #f4f9ff;
+  --border: #2b3a67;
+  --dashed: #2b3a67;
+  --shadow: 3px 4px 0 #2b3a67;
+  --ring: rgba(43, 58, 103, 0.35);
+  font-family: "Gaegu", "Comic Sans MS", cursive;
+  font-size-adjust: 0.48; /* Gaegu is small, this makes it easy to read */
+  background-color: #fffdf6;
+  background-image: repeating-linear-gradient(
+    #fffdf6 0 27px,
+    #d6e8ff 27px 28px
+  );
+}
+
+body.theme-doodle.reminder {
+  --bg: #fffdf6;
+}
+
+body.theme-doodle:not(.reminder) .top {
+  border-bottom: 2.5px solid #2b3a67;
+}
+
+body.theme-doodle .tile,
+body.theme-doodle .setting-card,
+body.theme-doodle .icon-btn,
+body.theme-doodle .close-btn,
+body.theme-doodle .snooze,
+body.theme-doodle .tip,
+body.theme-doodle .primary-btn,
+body.theme-doodle .got-it,
+body.theme-doodle .secondary-btn,
+body.theme-doodle .mascot-circle,
+body.theme-doodle .little-message {
+  border: 2.5px solid #2b3a67;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  box-shadow: 3px 4px 0 #2b3a67;
+}
+
+body.theme-doodle .tile:nth-child(2) {
+  background: #ffeef0;
+  transform: rotate(1.5deg);
+}
+
+body.theme-doodle .primary-btn,
+body.theme-doodle .got-it,
+body.theme-doodle .status-pill:not(.paused) {
+  color: #2b3a67;
+}
+
+body.theme-doodle .status-pill:not(.paused) {
+  background: #fff3a8;
+  border-radius: 4px;
+}
+
+body.theme-doodle .status-pill:not(.paused) .status-dot {
+  background: #3bb37a;
+}
+
+body.theme-doodle .mascot-circle {
+  border-radius: 50%;
+}
+
+/* =========================================================
+   SOFT NEUMORPHIC – calm, soft pressed-in shapes
+   ========================================================= */
+body.theme-neu {
+  --bg: #e6ecf5;
+  --top: #e6ecf5;
+  --card: #e6ecf5;
+  --text: #4a5a78;
+  --muted: #8e9cb6;
+  --accent: #4a90e2;
+  --accent-dark: #3a7bc8;
+  --soft: #e6ecf5;
+  --border: transparent;
+  --dashed: transparent;
+  --shadow: 6px 6px 12px #c3cad6, -6px -6px 12px #ffffff;
+  --success: #3aa57a;
+  --ring: rgba(74, 144, 226, 0.3);
+  font-family: "Nunito", "Segoe UI", sans-serif;
+}
+
+body.theme-neu:not(.reminder) .top {
+  box-shadow: inset 0 -8px 14px -10px #c3cad6;
+}
+
+body.theme-neu .tip,
+body.theme-neu select,
+body.theme-neu input[type="time"],
+body.theme-neu input[type="number"] {
+  border: none;
+  box-shadow: inset 4px 4px 8px #c3cad6, inset -4px -4px 8px #ffffff;
+}
+
+body.theme-neu .primary-btn,
+body.theme-neu .got-it {
+  background: #e6ecf5;
+  color: #4a90e2;
+  box-shadow: 6px 6px 12px #c3cad6, -6px -6px 12px #ffffff;
+}
+
+body.theme-neu .primary-btn:active,
+body.theme-neu .got-it:active {
+  box-shadow: inset 4px 4px 8px #c3cad6, inset -4px -4px 8px #ffffff;
+}
+
+body.theme-neu .status-pill:not(.paused) {
+  background: #e6ecf5;
+  color: #3aa57a;
+  box-shadow: 3px 3px 6px #c3cad6, -3px -3px 6px #ffffff;
+}
+
+body.theme-neu .status-pill:not(.paused) .status-dot {
+  background: #3aa57a;
+}
+
+body.theme-neu .theme-choice,
+body.theme-neu .preview-btn,
+body.theme-neu .secondary-btn {
+  box-shadow: 4px 4px 8px #c3cad6, -4px -4px 8px #ffffff;
+}
+
+/* =========================================================
+   PEACH SUNSET – warm peach-to-lilac sky
+   ========================================================= */
+body.theme-sunset {
+  --bg: #ffe2cf;
+  --top: rgba(255, 255, 255, 0.35);
+  --card: rgba(255, 250, 245, 0.85);
+  --text: #5a3a52;
+  --muted: #8a6a80;
+  --accent: #ff7a8a;
+  --accent-dark: #ef5f72;
+  --soft: rgba(255, 255, 255, 0.55);
+  --border: rgba(255, 255, 255, 0.7);
+  --dashed: #ffb4bf;
+  --shadow: 0 8px 18px rgba(255, 122, 138, 0.18);
+  --ring: rgba(255, 255, 255, 0.8);
+  font-family: "Quicksand", "Segoe UI", sans-serif;
+  background: linear-gradient(170deg, #ffe2cf 0%, #ffc2cf 55%, #d9c6f5 100%);
+}
+
+body.theme-sunset .brand h1,
+body.theme-sunset .hero-text h2,
+body.theme-sunset .settings-heading h2,
+body.theme-sunset .buddy h2 {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 400;
+}
+
+body.theme-sunset .brand h1 {
+  font-style: italic;
+  font-size: 19px;
+}
+
+body.theme-sunset .primary-btn,
+body.theme-sunset .got-it {
+  border-radius: 30px;
+  box-shadow: 0 8px 18px rgba(255, 122, 138, 0.35);
+}
+
+body.theme-sunset .status-pill:not(.paused) {
+  background: rgba(255, 255, 255, 0.7);
+  color: #5a3a52;
+}
+
+body.theme-sunset .status-pill:not(.paused) .status-dot {
+  background: #3bb37a;
+}
+
+/* =========================================================
+   MATCHA CAFÉ – cozy latte and matcha green
+   ========================================================= */
+body.theme-matcha {
+  --bg: #f6efe4;
+  --top: #ece0cc;
+  --card: #fffaf2;
+  --text: #4a3b2a;
+  --muted: #9c8a72;
+  --accent: #7ea350;
+  --accent-dark: #5d7d3a;
+  --soft: #f3ead9;
+  --border: #e6d9c4;
+  --dashed: #d6c4a6;
+  --shadow: 0 4px 0 #e6d9c4;
+  --ring: rgba(126, 163, 80, 0.35);
+  font-family: "Quicksand", "Segoe UI", sans-serif;
+}
+
+body.theme-matcha.reminder {
+  --bg: #ece0cc;
+}
+
+body.theme-matcha .brand h1,
+body.theme-matcha .hero-text h2,
+body.theme-matcha .settings-heading h2,
+body.theme-matcha .buddy h2 {
+  font-family: "Fredoka", "Segoe UI", sans-serif;
+  font-weight: 600;
+}
+
+body.theme-matcha .hero-text h2,
+body.theme-matcha .buddy h2 {
+  color: #5d7d3a;
+}
+
+body.theme-matcha .tile,
+body.theme-matcha .setting-card,
+body.theme-matcha .snooze {
+  border: 1.5px solid #e6d9c4;
+}
+
+body.theme-matcha .primary-btn,
+body.theme-matcha .got-it {
+  box-shadow: 0 5px 0 #5d7d3a;
+}
+
+body.theme-matcha .status-pill:not(.paused) {
+  background: #e3ecd2;
+  color: #5d7d3a;
+}
+
+body.theme-matcha .status-pill:not(.paused) .status-dot {
+  background: #7ea350;
+}
+
+/* A little coffee cup in the corner */
+body.theme-matcha:not(.reminder) .top {
+  position: relative;
+}
+
+body.theme-matcha:not(.reminder) .top:not(.top-small)::after {
+  content: "☕";
+  position: absolute;
+  right: 66px;
+  top: 20px;
+  font-size: 18px;
+  opacity: 0.8;
+}
+
+/* =========================================================
+   SAKURA – soft cherry blossom pink
+   ========================================================= */
+body.theme-sakura {
+  --bg: #fff5f8;
+  --top: #ffe0ea;
+  --card: #ffffff;
+  --text: #6b3a4b;
+  --muted: #c08a9c;
+  --accent: #f0729a;
+  --accent-dark: #e0608a;
+  --soft: #fff0f4;
+  --border: #ffd6e2;
+  --dashed: #ffb7c9;
+  --shadow: 0 6px 16px rgba(255, 183, 201, 0.35);
+  --ring: rgba(240, 114, 154, 0.35);
+  font-family: "Zen Maru Gothic", "Segoe UI", sans-serif;
+  background: linear-gradient(180deg, #fff5f8, #ffe3ec);
+}
+
+body.theme-sakura.reminder {
+  --bg: #ffe3ec;
+}
+
+body.theme-sakura .primary-btn,
+body.theme-sakura .got-it {
+  border-radius: 30px;
+  background: linear-gradient(90deg, #ff9ab8, #f0729a);
+}
+
+/* Floating petals */
+body.theme-sakura::before,
+body.theme-sakura::after {
+  content: "🌸";
+  position: fixed;
+  pointer-events: none;
+  opacity: 0.55;
+  animation: petal 7s ease-in-out infinite;
+}
+
+body.theme-sakura::before {
+  left: 14px;
+  top: 40%;
+  font-size: 16px;
+}
+
+body.theme-sakura::after {
+  right: 18px;
+  top: 22%;
+  font-size: 12px;
+  animation-delay: 2.5s;
+}
+
+@keyframes petal {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-15deg);
+  }
+  50% {
+    transform: translateY(14px) rotate(20deg);
+  }
+}
+
+/* =========================================================
+   MINIMAL MONO – clean black and white
+   ========================================================= */
+body.theme-mono {
+  --bg: #ffffff;
+  --top: #ffffff;
+  --card: #ffffff;
+  --text: #111111;
+  --muted: #888888;
+  --accent: #111111;
+  --accent-dark: #333333;
+  --soft: #f5f5f5;
+  --border: #e5e5e5;
+  --dashed: #dddddd;
+  --shadow: none;
+  --ring: rgba(17, 17, 17, 0.15);
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+body.theme-mono.reminder {
+  --bg: #ffffff;
+}
+
+body.theme-mono:not(.reminder) .top {
+  border-bottom: 1px solid #eeeeee;
+}
+
+body.theme-mono .tile,
+body.theme-mono .setting-card,
+body.theme-mono .icon-btn,
+body.theme-mono .close-btn,
+body.theme-mono .snooze,
+body.theme-mono .little-message,
+body.theme-mono .mascot-circle {
+  border: 1px solid #e5e5e5;
+  box-shadow: none;
+}
+
+body.theme-mono .tile,
+body.theme-mono .setting-card {
+  border-radius: 12px;
+}
+
+body.theme-mono .primary-btn,
+body.theme-mono .got-it {
+  border-radius: 12px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+body.theme-mono .status-pill:not(.paused) {
+  background: #f5f5f5;
+  color: #111111;
+}
+
+body.theme-mono .status-pill:not(.paused) .status-dot {
+  background: #2f6bff;
+}
+
+body.theme-mono .hero-text h2,
+body.theme-mono .buddy h2 {
+  letter-spacing: -0.5px;
+}
+
+body.theme-mono .little-message {
+  color: #2f6bff;
+}
+
+/* =========================================================
+   Dropdown arrows in each theme's colour
+   ========================================================= */
+body.theme-clay select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237b68ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+body.theme-aurora select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%233ee6a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+body.theme-doodle select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%232b3a67' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+body.theme-neu select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%234a90e2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+body.theme-sunset select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23ff7a8a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+body.theme-matcha select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237ea350' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+body.theme-sakura select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23f0729a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+body.theme-mono select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23111111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}

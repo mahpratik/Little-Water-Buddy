@@ -1,0 +1,299 @@
+/* =========================================
+   Little Water Buddy – Mint Fresh reminder
+   ========================================= */
+
+/* ----- Colors: light theme ----- */
+:root {
+  --bg: #c9f3e3;
+  --card: #ffffff;
+  --text: #1f4a44;
+  --muted: #5f8f84;
+  --accent: #1fb59a;
+  --accent-dark: #179a83;
+  --ring: rgba(255, 255, 255, 0.7);
+  --shadow: 0 6px 16px rgba(31, 74, 68, 0.1);
+}
+
+/* ----- Colors: dark theme ----- */
+body.dark {
+  --bg: #173a33;
+  --card: #1f413a;
+  --text: #e2f7f0;
+  --muted: #94c2b6;
+  --accent: #2ed1ae;
+  --accent-dark: #23b494;
+  --ring: rgba(46, 209, 174, 0.35);
+  --shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  /* Only animate movement, so dark mode doesn't "fade in" when opening */
+  transition:
+    transform 0.15s,
+    box-shadow 0.2s;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The page is a column that fills the whole window,
+   so the buttons always stay visible at the bottom. */
+.reminder-app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px 18px 18px;
+  animation: pop-in 0.35s ease-out;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ----- Top bar ----- */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand h1 {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.brand p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 11px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 20px;
+  line-height: 1;
+  box-shadow: var(--shadow);
+}
+
+.close-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* ----- Middle: mascot and message ----- */
+.buddy {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* The circle shrinks a little if the window is short */
+.ripple-area {
+  position: relative;
+  width: clamp(110px, 32vh, 160px);
+  height: clamp(110px, 32vh, 160px);
+  display: grid;
+  place-items: center;
+}
+
+.mascot-circle {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--card);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 12px rgba(255, 255, 255, 0.35);
+}
+
+body.dark .mascot-circle {
+  box-shadow: 0 0 0 12px rgba(46, 209, 174, 0.12);
+}
+
+/* Water ripples that spread out from the circle */
+.ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--ring);
+  animation: ripple 2.4s ease-out infinite;
+}
+
+.ripple.delay {
+  animation-delay: 1.2s;
+}
+
+@keyframes ripple {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.mascot {
+  width: 62%;
+  height: 62%;
+  animation:
+    hop 0.6s ease-out 2,
+    float 3s ease-in-out 1.2s infinite;
+}
+
+/* Two small hops when the reminder opens, then gentle floating */
+@keyframes hop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  30% {
+    transform: translateY(-10px) scale(0.95, 1.05);
+  }
+  60% {
+    transform: translateY(0) scale(1.05, 0.95);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(3deg);
+  }
+}
+
+.buddy h2 {
+  font-size: 21px;
+  font-weight: 800;
+  margin-top: 24px;
+}
+
+.buddy > p {
+  max-width: 300px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.little-message {
+  margin-top: 12px;
+  padding: 6px 13px;
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--accent-dark);
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+}
+
+body.dark .little-message {
+  color: var(--accent);
+}
+
+/* ----- Buttons side by side ----- */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.actions button {
+  padding: 13px 8px;
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.got-it {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(31, 181, 154, 0.35);
+}
+
+body.dark .got-it {
+  color: #08241e;
+}
+
+.got-it:hover {
+  background: var(--accent-dark);
+  transform: translateY(-1px);
+}
+
+.got-it:active {
+  transform: translateY(1px);
+}
+
+.snooze {
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.snooze:hover {
+  transform: translateY(-1px);
+}
+
+.snooze:disabled {
+  cursor: default;
+  opacity: 0.85;
+  transform: none;
+}
+
+/* Respect people who turn off animations in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
