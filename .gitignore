@@ -1,0 +1,10 @@
+# Mac / Windows junk
+.DS_Store
+Thumbs.db
+# Editor folders
+.vscode/
+.idea/
+# Zips and notes that should not be in the repo
+*.zip
+c-history.md
+instruction.txt

@@ -1,45 +1,44 @@
-# Little Water Buddy - How to Install
+# 💧 Little Water Buddy
 
-Works in Chrome, Microsoft Edge, Brave, Opera, Vivaldi, and Firefox.
+A cute little browser extension that reminds you to drink water.
+A friendly droplet pops up in a small window with a soft sound and a happy message.
 
-First, unzip this file and move the `little-water-buddy` folder somewhere
-you will keep it (for example, `Documents`). Do not delete it later; the
-browser reads the extension from this folder.
+![Little Water Buddy](docs/preview-1.png)
 
-## Chrome, Edge, Brave, Opera, and Vivaldi
+## Features
+- Reminders every 15 min to 24 hours (or any custom time)
+- Active hours, so it stays quiet at night
+- "Remind me later" (5 minutes), pause and resume
+- "Next reminder at ..." on the home screen and a Test reminder button
+- 7 gentle sounds (or silent)
+- 10 themes, each with its own colours, emojis and droplet buddy
+- Random cute messages
+- No account, no tracking, no data collected, works offline
 
-1. Open the extensions page by typing the appropriate address into the address bar:
+![Themes](docs/preview-themes.png)
 
-   | Browser | Address |
-   | --- | --- |
-   | Chrome | `chrome://extensions` |
-   | Edge | `edge://extensions` |
-   | Brave | `brave://extensions` |
-   | Opera | `opera://extensions` |
-   | Vivaldi | `vivaldi://extensions` |
+## Install (Chrome, Edge, Brave, Opera, Vivaldi)
+1. Download this repository (green **Code** button, then **Download ZIP**) and unzip it.
+2. Open `chrome://extensions` (or `edge://extensions`, `brave://extensions`).
+3. Turn on **Developer mode**.
+4. Click **Load unpacked** and choose this folder (the one with `manifest.json`).
+5. Pin the droplet in the toolbar.
 
-2. Turn on **Developer mode** (a switch at the top right, or on the left side in Edge).
-3. Click **Load unpacked** and choose the `little-water-buddy` folder (the one that contains `manifest.json`).
-4. Click the puzzle icon in the toolbar and pin **Little Water Buddy**.
+## Install (Firefox)
+1. Make a copy of the folder. In the copy, delete `manifest.json` and rename `manifest.firefox.json` to `manifest.json`.
+2. Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on...** and pick that `manifest.json`.
+3. Firefox removes temporary add-ons when it closes, so repeat after a restart.
 
-## Firefox (one extra step)
+## How it works
+- `background.js` sets the reminder alarms and opens the reminder window.
+- `popup.html` / `popup.js` is the home screen and Settings.
+- `reminder.html` / `reminder.js` is the reminder window.
+- `sounds.js` makes the sounds with the Web Audio API (no audio files).
+- `themes.js` and `themes.css` hold the 10 themes.
+- Built with Manifest V3 and plain JavaScript, with no libraries.
 
-Firefox needs its own settings file. Do this once, **before loading it**:
+## Privacy
+Settings are saved only in your browser's local storage. Nothing is sent anywhere.
 
-1. In the `little-water-buddy` folder, delete `manifest.json`.
-2. Rename `manifest.firefox.json` to `manifest.json`.
-3. Open `about:debugging#/runtime/this-firefox` in the address bar.
-4. Click **Load Temporary Add-on...** and choose `manifest.json` inside the `little-water-buddy` folder.
-5. Click the puzzle icon and pin **Little Water Buddy**.
-
-> [!TIP]
-> If you use Firefox and another browser, make a second copy of the folder for Firefox so the other browsers keep the normal `manifest.json`.
-
-> [!NOTE]
-> Firefox removes temporary add-ons when Firefox is closed, so you need to repeat steps 3-4 after restarting Firefox.
-
-## Updating to a New Version
-
-Replace the files in your `little-water-buddy` folder with the new ones, then click the reload button (**&#8635;**) on **Little Water Buddy** in the extensions page. Your settings and theme are kept.
-
-Stay hydrated! 💧
+## License
+MIT, see [LICENSE](LICENSE). Fonts are under the SIL Open Font License (see `fonts/LICENSES.txt`).
